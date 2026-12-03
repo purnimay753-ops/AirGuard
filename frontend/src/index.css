@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colour tokens as "R G B" triplets so Tailwind opacity modifiers work. */
+:root {
+  --bg: 246 247 249;
+  --surface: 255 255 255;
+  --surface-2: 241 243 246;
+  --border: 226 229 234;
+  --fg: 17 24 39;
+  --fg-muted: 92 101 117;
+  --primary: 15 118 110;     /* teal-700 */
+  --primary-fg: 255 255 255;
+  --danger: 200 40 40;
+  --warning: 180 110 0;
+  --success: 22 128 61;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 12 15 20;
+  --surface: 21 25 32;
+  --surface-2: 29 34 43;
+  --border: 44 51 62;
+  --fg: 232 236 242;
+  --fg-muted: 152 161 176;
+  --primary: 45 180 166;
+  --primary-fg: 8 20 20;
+  --danger: 248 113 113;
+  --warning: 251 191 36;
+  --success: 74 222 128;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg text-fg font-sans antialiased; }
+  :focus-visible { @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-bg; }
+}
+
+@layer components {
+  .card { @apply rounded-xl border border-border bg-surface shadow-sm; }
+  .input {
+    @apply w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-fg
+           placeholder:text-fg-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30;
+  }
+  .label { @apply mb-1 block text-sm font-medium text-fg; }
+}
+
+/* Recharts: use theme colours for axes and grid */
+.recharts-cartesian-axis-tick-value { fill: rgb(var(--fg-muted)); font-size: 12px; }
+.recharts-cartesian-grid line { stroke: rgb(var(--border)); }
+.recharts-default-tooltip {
+  background: rgb(var(--surface)) !important;
+  border: 1px solid rgb(var(--border)) !important;
+  border-radius: 8px;
+}
+.recharts-legend-item-text { color: rgb(var(--fg)) !important; font-size: 12px; }
+
+/* SVG presentation attributes cannot use CSS variables, so theme colours are set here. */
+.recharts-label, .recharts-label-list text, .recharts-text.recharts-label { fill: rgb(var(--fg-muted)); }
+.recharts-tooltip-cursor { fill: rgb(var(--surface-2)); }
+.chart-fg { color: rgb(var(--fg)); }

@@ -1,0 +1,12 @@
+# Never upload secrets, local dependencies, environments or build output.
+# (Vercel installs dependencies and builds in the cloud.)
+.env
+.env.*
+!.env.example
+**/node_modules
+**/dist
+ml/.venv
+ml/data/*.csv
+**/__pycache__
+**/.pytest_cache
+.vercel

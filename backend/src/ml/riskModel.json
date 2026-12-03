@@ -1,0 +1,1076 @@
+{
+ "format": "airguard-linear-v1",
+ "model_version": "rsk-20261201-1949-logistic",
+ "algorithm": "Logistic Regression",
+ "classes": [
+  "low",
+  "moderate",
+  "high",
+  "very_high"
+ ],
+ "decision_rule": "score_band",
+ "risk_score": {
+  "anchors": {
+   "low": 15,
+   "moderate": 45.5,
+   "high": 70.5,
+   "very_high": 90.5
+  },
+  "bands": {
+   "low": [
+    0,
+    30
+   ],
+   "moderate": [
+    31,
+    60
+   ],
+   "high": [
+    61,
+    80
+   ],
+   "very_high": [
+    81,
+    100
+   ]
+  }
+ },
+ "reference_values": {
+  "age": 38.0,
+  "outdoor_hours_per_day": 2.2,
+  "aqi": 106.0,
+  "pm25": 55.5,
+  "pm10": 98.5,
+  "no2": 28.8,
+  "so2": 12.0,
+  "co": 0.971,
+  "o3": 41.9,
+  "temperature_c": 27.0,
+  "humidity_pct": 60.0,
+  "wind_speed_ms": 2.4,
+  "cough_frequency": 0.0,
+  "has_asthma": 0.0,
+  "has_copd": 0.0,
+  "has_allergies": 0.0,
+  "prior_respiratory_issues": 0.0,
+  "shortness_of_breath": 0.0,
+  "wheezing": 0.0,
+  "chest_discomfort": 0.0,
+  "recent_symptoms": 0.0,
+  "activity_level": "light",
+  "gender": "male",
+  "smoking_status": "never",
+  "occupation_exposure": "indoor"
+ },
+ "raw_features": [
+  "age",
+  "outdoor_hours_per_day",
+  "aqi",
+  "pm25",
+  "pm10",
+  "no2",
+  "so2",
+  "co",
+  "o3",
+  "temperature_c",
+  "humidity_pct",
+  "wind_speed_ms",
+  "cough_frequency",
+  "has_asthma",
+  "has_copd",
+  "has_allergies",
+  "prior_respiratory_issues",
+  "shortness_of_breath",
+  "wheezing",
+  "chest_discomfort",
+  "recent_symptoms",
+  "activity_level",
+  "gender",
+  "smoking_status",
+  "occupation_exposure"
+ ],
+ "engineered_features": [
+  "pm25_exposure",
+  "respiratory_history_count",
+  "symptom_score",
+  "pm_fine_ratio",
+  "stagnation_index",
+  "smoker_x_pm25",
+  "aqi_band"
+ ],
+ "numeric": {
+  "columns": [
+   "age",
+   "outdoor_hours_per_day",
+   "aqi",
+   "pm25",
+   "pm10",
+   "no2",
+   "so2",
+   "co",
+   "o3",
+   "temperature_c",
+   "humidity_pct",
+   "wind_speed_ms",
+   "cough_frequency",
+   "pm25_exposure",
+   "respiratory_history_count",
+   "symptom_score",
+   "pm_fine_ratio",
+   "stagnation_index",
+   "smoker_x_pm25",
+   "aqi_band"
+  ],
+  "lower": [
+   12.0,
+   0.3,
+   27.0,
+   8.2,
+   14.2,
+   4.7,
+   3.5,
+   0.331565,
+   11.6,
+   9.0,
+   13.0,
+   0.2,
+   0.0,
+   0.32498750000000004,
+   0.0,
+   0.0,
+   0.43557068111311753,
+   0.10416666666666667,
+   0.0,
+   0.0
+  ],
+  "upper": [
+   80.0,
+   14.5,
+   500.0,
+   411.312499999998,
+   692.5725000000001,
+   135.15500000000011,
+   42.523500000000055,
+   5.244434999999999,
+   153.53449999999992,
+   45.042499999999926,
+   100.0,
+   9.1,
+   3.0,
+   83.95871874999993,
+   2.0,
+   6.0,
+   0.7685256821644377,
+   1.4285714285714286,
+   214.61149999999816,
+   5.0
+  ],
+  "median": [
+   38.0,
+   2.2,
+   106.0,
+   55.5,
+   98.5,
+   28.8,
+   12.0,
+   0.971,
+   41.9,
+   27.0,
+   60.0,
+   2.4,
+   0.0,
+   5.177291666666667,
+   0.0,
+   0.0,
+   0.5561100049776009,
+   0.3448275862068966,
+   0.0,
+   2.0
+  ],
+  "mean": [
+   38.345625,
+   3.0430625,
+   148.872125,
+   73.49153124999997,
+   130.08010796875,
+   33.637280625,
+   13.503600593749999,
+   1.1893367499999998,
+   47.2821181875,
+   26.9603571875,
+   59.7786875,
+   2.73223125,
+   0.3310625,
+   9.237218739583334,
+   0.3685,
+   0.9128125,
+   0.5711338700460017,
+   0.4070956506033276,
+   9.828238749999992,
+   1.8565
+  ],
+  "scale": [
+   15.346698940142632,
+   2.532047466200772,
+   108.14981748937154,
+   61.71889402514044,
+   108.61482157035395,
+   19.910568186942196,
+   6.8535968936703435,
+   0.768219481798256,
+   24.41046477063168,
+   6.813770230414717,
+   17.565426504282318,
+   1.6868981953643314,
+   0.6000709300522314,
+   11.899136327410604,
+   0.569941005719013,
+   1.2240142318795766,
+   0.09380348151205832,
+   0.23393437851558488,
+   30.80666120515569,
+   1.2846819645344134
+  ]
+ },
+ "binary": {
+  "columns": [
+   "has_asthma",
+   "has_copd",
+   "has_allergies",
+   "prior_respiratory_issues",
+   "shortness_of_breath",
+   "wheezing",
+   "chest_discomfort",
+   "recent_symptoms"
+  ],
+  "fill": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "ordinal": [
+  {
+   "column": "activity_level",
+   "fill": "light",
+   "categories": [
+    "sedentary",
+    "light",
+    "moderate",
+    "active"
+   ],
+   "mean": 1.263625,
+   "scale": 0.9628093577520942
+  }
+ ],
+ "nominal": [
+  {
+   "column": "gender",
+   "fill": "male",
+   "categories": [
+    "male",
+    "female",
+    "other",
+    "prefer_not_to_say"
+   ]
+  },
+  {
+   "column": "smoking_status",
+   "fill": "never",
+   "categories": [
+    "never",
+    "former",
+    "current"
+   ]
+  },
+  {
+   "column": "occupation_exposure",
+   "fill": "indoor",
+   "categories": [
+    "indoor",
+    "mixed",
+    "outdoor",
+    "industrial"
+   ]
+  }
+ ],
+ "output_features": [
+  "age",
+  "outdoor_hours_per_day",
+  "aqi",
+  "pm25",
+  "pm10",
+  "no2",
+  "so2",
+  "co",
+  "o3",
+  "temperature_c",
+  "humidity_pct",
+  "wind_speed_ms",
+  "cough_frequency",
+  "pm25_exposure",
+  "respiratory_history_count",
+  "symptom_score",
+  "pm_fine_ratio",
+  "stagnation_index",
+  "smoker_x_pm25",
+  "aqi_band",
+  "has_asthma",
+  "has_copd",
+  "has_allergies",
+  "prior_respiratory_issues",
+  "shortness_of_breath",
+  "wheezing",
+  "chest_discomfort",
+  "recent_symptoms",
+  "activity_level",
+  "gender_male",
+  "gender_female",
+  "gender_other",
+  "gender_prefer_not_to_say",
+  "smoking_status_never",
+  "smoking_status_former",
+  "smoking_status_current",
+  "occupation_exposure_indoor",
+  "occupation_exposure_mixed",
+  "occupation_exposure_outdoor",
+  "occupation_exposure_industrial"
+ ],
+ "selected": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  false,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "coefficients": [
+  [
+   -1.0517018468281696,
+   -0.13919871753539895,
+   -0.06712901014655465,
+   -0.466068254896868,
+   -0.8158791112656019,
+   -0.24531853655501773,
+   0.030574314832384764,
+   -0.09592119584495969,
+   -0.2756166230354577,
+   -0.020652204910317308,
+   -0.05287561782445334,
+   0.059916396342357764,
+   -0.16693486743239971,
+   -0.3714300723585449,
+   -0.530149074062878,
+   -1.1314813070900795,
+   -0.04626222615756093,
+   0.05867475699785028,
+   -0.8110266085017223,
+   -0.6393206583404535,
+   -2.2901304674762812,
+   -2.9570204646378473,
+   0.030779956985755468,
+   -0.4447992770566054,
+   -0.7062091211259093,
+   -0.5603050104292518,
+   0.09710616301737955,
+   -0.10822006468600423,
+   0.0533192933998254,
+   0.005494264762047662,
+   0.04914622244284073,
+   -0.03697295542723679,
+   0.9303584670343857,
+   -0.23011496005043264,
+   -0.6825759752063048,
+   0.4155580565464925,
+   0.3595220929937428,
+   0.04138172651792018,
+   -0.7987943442804182
+  ],
+  [
+   -0.3240923582674611,
+   -0.06483898983937227,
+   -0.4373515842100339,
+   0.17687481837429828,
+   0.1600400094002256,
+   -0.1057142975902712,
+   0.006652142788763077,
+   0.04250133541445255,
+   -0.09398944149791134,
+   -0.0061323030902242105,
+   0.00022157650304481017,
+   -0.022317315185261068,
+   -0.02118401195629513,
+   -0.046320439650274686,
+   0.5235578671650541,
+   -0.44555154348020537,
+   0.009065972168226003,
+   -0.016303483895497194,
+   -0.09758086994448127,
+   -0.264763736829638,
+   -2.1369307807505713,
+   -2.206713563653347,
+   -1.1082226222204576,
+   -1.2323506075591224,
+   -0.11863151705611309,
+   -0.09558769871601451,
+   0.15741900112474194,
+   0.057554430779796203,
+   -0.024835883193489176,
+   0.3291683421949979,
+   0.34322594401726503,
+   0.31116407217040304,
+   0.6233619085560362,
+   0.3263696759831319,
+   0.03382677384355012,
+   0.3705928493166784,
+   0.3680046242140094,
+   0.2920218529332461,
+   -0.04706096808128846
+  ],
+  [
+   0.35325712392257363,
+   0.05753769917470226,
+   0.0770885239625696,
+   0.09429109942693319,
+   0.262931828162431,
+   0.10823561796032469,
+   0.013202068153485794,
+   0.035206301425696584,
+   0.08909363646800182,
+   0.005517352735314314,
+   0.022559886074989342,
+   0.021392545535124426,
+   -0.008334648823673043,
+   0.15690038501559495,
+   -0.07797670216734381,
+   0.5193083338224322,
+   -0.0023500326249397355,
+   0.009147358552333174,
+   0.3369037463968494,
+   0.17035462424216935,
+   1.051300090010296,
+   1.3806245838246054,
+   0.48182660090727075,
+   0.5958964280001843,
+   0.08346095399330053,
+   -0.019630284262720264,
+   -0.1570399236299109,
+   -0.09252033336621049,
+   -0.03396744288760975,
+   0.26402466372961186,
+   0.20363877521462967,
+   -0.17549787970101552,
+   -0.11238293373922376,
+   0.1839292489922402,
+   0.22061924399020957,
+   -0.07383637545810223,
+   0.00639371961400625,
+   0.0049556360446436,
+   0.3546525790426442
+  ],
+  [
+   1.0225370811730679,
+   0.1465000082000693,
+   0.42739207039402416,
+   0.19490233709563734,
+   0.39290727370286693,
+   0.24279721618500416,
+   -0.050428525774626386,
+   0.01821355900483446,
+   0.2805124280653584,
+   0.021267155265234115,
+   0.030094155246424253,
+   -0.05899162669224993,
+   0.19645352821236753,
+   0.26085012699322463,
+   0.08456790906522539,
+   1.0577245167476983,
+   0.03954628661424249,
+   -0.05151863165468456,
+   0.5717037320494047,
+   0.7337297709278862,
+   3.3757611582167364,
+   3.783109444466842,
+   0.5956160643274702,
+   1.0812534566155985,
+   0.741379684188773,
+   0.6755229934079369,
+   -0.09748524051218649,
+   0.14318596727241967,
+   0.005484032681275351,
+   -0.598687270686643,
+   -0.5960109416746772,
+   -0.09869323704216254,
+   -1.4413374418511478,
+   -0.2801839649249619,
+   0.42812995737257137,
+   -0.7123145304050864,
+   -0.7339204368216966,
+   -0.33835921549581754,
+   0.49120273331905245
+  ]
+ ],
+ "intercepts": [
+  0.015202833406851963,
+  0.9961601993347644,
+  0.2990838684195205,
+  -1.3104469011611979
+ ],
+ "explanation": {
+  "groups": [
+   {
+    "key": "pm25",
+    "label": "PM2.5 level",
+    "columns": [
+     "pm25"
+    ],
+    "unit": "\u00b5g/m\u00b3"
+   },
+   {
+    "key": "aqi",
+    "label": "Overall air quality (AQI)",
+    "columns": [
+     "aqi"
+    ],
+    "unit": ""
+   },
+   {
+    "key": "pm10",
+    "label": "PM10 level",
+    "columns": [
+     "pm10"
+    ],
+    "unit": "\u00b5g/m\u00b3"
+   },
+   {
+    "key": "other_pollutants",
+    "label": "Other pollutants (NO\u2082, O\u2083, CO, SO\u2082)",
+    "columns": [
+     "no2",
+     "o3",
+     "co",
+     "so2"
+    ],
+    "unit": ""
+   },
+   {
+    "key": "weather",
+    "label": "Weather (temperature, humidity, wind)",
+    "columns": [
+     "temperature_c",
+     "humidity_pct",
+     "wind_speed_ms"
+    ],
+    "unit": ""
+   },
+   {
+    "key": "outdoor_time",
+    "label": "Time spent outdoors",
+    "columns": [
+     "outdoor_hours_per_day"
+    ],
+    "unit": "h/day"
+   },
+   {
+    "key": "occupation",
+    "label": "Occupational exposure",
+    "columns": [
+     "occupation_exposure"
+    ],
+    "unit": ""
+   },
+   {
+    "key": "activity",
+    "label": "Physical activity level",
+    "columns": [
+     "activity_level"
+    ],
+    "unit": ""
+   },
+   {
+    "key": "age",
+    "label": "Age",
+    "columns": [
+     "age"
+    ],
+    "unit": "years"
+   },
+   {
+    "key": "gender",
+    "label": "Gender",
+    "columns": [
+     "gender"
+    ],
+    "unit": ""
+   },
+   {
+    "key": "smoking",
+    "label": "Smoking status",
+    "columns": [
+     "smoking_status"
+    ],
+    "unit": ""
+   },
+   {
+    "key": "asthma",
+    "label": "Asthma history",
+    "columns": [
+     "has_asthma"
+    ],
+    "unit": ""
+   },
+   {
+    "key": "copd",
+    "label": "COPD history",
+    "columns": [
+     "has_copd"
+    ],
+    "unit": ""
+   },
+   {
+    "key": "allergies",
+    "label": "Allergies",
+    "columns": [
+     "has_allergies"
+    ],
+    "unit": ""
+   },
+   {
+    "key": "prior_issues",
+    "label": "Previous respiratory problems",
+    "columns": [
+     "prior_respiratory_issues"
+    ],
+    "unit": ""
+   },
+   {
+    "key": "cough",
+    "label": "Cough frequency",
+    "columns": [
+     "cough_frequency"
+    ],
+    "unit": ""
+   },
+   {
+    "key": "breathlessness",
+    "label": "Shortness of breath",
+    "columns": [
+     "shortness_of_breath"
+    ],
+    "unit": ""
+   },
+   {
+    "key": "wheezing",
+    "label": "Wheezing",
+    "columns": [
+     "wheezing"
+    ],
+    "unit": ""
+   },
+   {
+    "key": "chest_discomfort",
+    "label": "Chest discomfort",
+    "columns": [
+     "chest_discomfort"
+    ],
+    "unit": ""
+   },
+   {
+    "key": "recent_symptoms",
+    "label": "Recent respiratory symptoms",
+    "columns": [
+     "recent_symptoms"
+    ],
+    "unit": ""
+   }
+  ],
+  "min_log_odds": 0.05,
+  "top_k": 6,
+  "method": "group occlusion against a reference profile (log-odds of elevated risk)",
+  "reference_description": "a typical person from the training data (median age, non-smoker, no respiratory conditions or symptoms) in median air quality",
+  "note": "These factors contributed to the model's risk estimate. They describe how the model behaves, not medical causes. Contributions are computed one at a time and need not add up exactly.",
+  "cough_labels": {
+   "0": "none",
+   "1": "occasional",
+   "2": "frequent",
+   "3": "persistent"
+  }
+ },
+ "model_card": {
+  "model_version": "rsk-20261201-1949-logistic",
+  "algorithm": "Logistic Regression",
+  "best_params": {
+   "clf__C": 100.0
+  },
+  "calibration": "none",
+  "decision_rule": "score_band",
+  "trained_at": "2026-12-01T19:49:19.193931+00:00",
+  "classes": [
+   "low",
+   "moderate",
+   "high",
+   "very_high"
+  ],
+  "risk_score": {
+   "anchors": {
+    "low": 15,
+    "moderate": 45.5,
+    "high": 70.5,
+    "very_high": 90.5
+   },
+   "bands": {
+    "low": [
+     0,
+     30
+    ],
+    "moderate": [
+     31,
+     60
+    ],
+    "high": [
+     61,
+     80
+    ],
+    "very_high": [
+     81,
+     100
+    ]
+   }
+  },
+  "serving": "Exported Logistic Regression served by the Node.js backend (riskModel.json). Trained offline with the Python scikit-learn pipeline; parity is verified by automated tests.",
+  "dataset": {
+   "name": "AirGuard Synthetic Respiratory Risk v1",
+   "synthetic": true,
+   "rows_used": 20000,
+   "sha256_prefix": "635294c78819837d",
+   "cleaning_report": {
+    "source": "data/synthetic_respiratory_risk.csv",
+    "rows_in": 20000,
+    "rows_dropped_invalid_target": 0,
+    "rows_dropped_duplicates": 0,
+    "rows_used": 20000,
+    "missing_values_per_column": {
+     "pm10": 444,
+     "no2": 611,
+     "so2": 807,
+     "co": 619,
+     "o3": 586,
+     "temperature_c": 610,
+     "humidity_pct": 600,
+     "wind_speed_ms": 566,
+     "activity_level": 402,
+     "occupation_exposure": 306
+    },
+    "class_counts": {
+     "low": 8929,
+     "moderate": 6040,
+     "high": 3401,
+     "very_high": 1630
+    }
+   }
+  },
+  "selection_rule": "highest cross-validated f1_macro (5-fold stratified)",
+  "comparison": [
+   {
+    "name": "logistic_regression",
+    "display_name": "Logistic Regression",
+    "selected": true,
+    "cv_f1_macro": {
+     "mean": 0.6564,
+     "std": 0.0056
+    },
+    "test": {
+     "accuracy": 0.6725,
+     "balanced_accuracy": 0.6764,
+     "precision_macro": 0.6456,
+     "recall_macro": 0.6764,
+     "f1_macro": 0.6589,
+     "roc_auc_ovr_macro": 0.8832,
+     "off_by_two_or_more_rate": 0.0138
+    },
+    "test_recall_very_high": 0.8006
+   },
+   {
+    "name": "random_forest",
+    "display_name": "Random Forest",
+    "selected": false,
+    "cv_f1_macro": {
+     "mean": 0.6403,
+     "std": 0.0061
+    },
+    "test": {
+     "accuracy": 0.6687,
+     "balanced_accuracy": 0.6451,
+     "precision_macro": 0.642,
+     "recall_macro": 0.6451,
+     "f1_macro": 0.6433,
+     "roc_auc_ovr_macro": 0.8761,
+     "off_by_two_or_more_rate": 0.014
+    },
+    "test_recall_very_high": 0.6963
+   },
+   {
+    "name": "gradient_boosting",
+    "display_name": "Gradient Boosting (HistGradientBoosting)",
+    "selected": false,
+    "cv_f1_macro": {
+     "mean": 0.6485,
+     "std": 0.0115
+    },
+    "test": {
+     "accuracy": 0.6615,
+     "balanced_accuracy": 0.6553,
+     "precision_macro": 0.6348,
+     "recall_macro": 0.6553,
+     "f1_macro": 0.6436,
+     "roc_auc_ovr_macro": 0.8787,
+     "off_by_two_or_more_rate": 0.0145
+    },
+    "test_recall_very_high": 0.7485
+   }
+  ],
+  "validation_choices": {
+   "calibration": "none",
+   "decision_rule": "score_band",
+   "results": {
+    "none": {
+     "argmax": {
+      "log_loss": 0.7327,
+      "brier_score": 0.4284,
+      "f1_macro": 0.6657,
+      "off_by_two_or_more_rate": 0.0172
+     },
+     "score_band": {
+      "log_loss": 0.7327,
+      "brier_score": 0.4284,
+      "f1_macro": 0.6681,
+      "off_by_two_or_more_rate": 0.0109
+     }
+    },
+    "sigmoid": {
+     "argmax": {
+      "log_loss": 0.8023,
+      "brier_score": 0.4689,
+      "f1_macro": 0.5798,
+      "off_by_two_or_more_rate": 0.0256
+     },
+     "score_band": {
+      "log_loss": 0.8023,
+      "brier_score": 0.4689,
+      "f1_macro": 0.4428,
+      "off_by_two_or_more_rate": 0.0081
+     }
+    },
+    "isotonic": {
+     "argmax": {
+      "log_loss": 0.7611,
+      "brier_score": 0.4476,
+      "f1_macro": 0.6505,
+      "off_by_two_or_more_rate": 0.0228
+     },
+     "score_band": {
+      "log_loss": 0.7611,
+      "brier_score": 0.4476,
+      "f1_macro": 0.6524,
+      "off_by_two_or_more_rate": 0.0125
+     }
+    }
+   }
+  },
+  "final_test_metrics": {
+   "decision_rule": "score_band",
+   "off_by_two_or_more_rate": 0.0092,
+   "accuracy": 0.672,
+   "balanced_accuracy": 0.6747,
+   "precision_macro": 0.6658,
+   "recall_macro": 0.6747,
+   "f1_macro": 0.6662,
+   "f1_weighted": 0.6793,
+   "roc_auc_ovr_macro": 0.8832,
+   "log_loss": 0.7336,
+   "brier_score": 0.432,
+   "per_class": {
+    "low": {
+     "precision": 0.8638,
+     "recall": 0.7066,
+     "f1-score": 0.7773,
+     "support": 1786.0
+    },
+    "moderate": {
+     "precision": 0.5266,
+     "recall": 0.6556,
+     "f1-score": 0.5841,
+     "support": 1208.0
+    },
+    "high": {
+     "precision": 0.5603,
+     "recall": 0.5603,
+     "f1-score": 0.5603,
+     "support": 680.0
+    },
+    "very_high": {
+     "precision": 0.7127,
+     "recall": 0.7761,
+     "f1-score": 0.743,
+     "support": 326.0
+    }
+   },
+   "confusion_matrix": [
+    [
+     1262,
+     504,
+     20,
+     0
+    ],
+    [
+     196,
+     792,
+     211,
+     9
+    ],
+    [
+     3,
+     203,
+     381,
+     93
+    ],
+    [
+     0,
+     5,
+     68,
+     253
+    ]
+   ]
+  },
+  "permutation_importance": [
+   {
+    "feature": "smoking_status",
+    "mean": 0.077,
+    "std": 0.0045
+   },
+   {
+    "feature": "aqi",
+    "mean": 0.0767,
+    "std": 0.0051
+   },
+   {
+    "feature": "age",
+    "mean": 0.0669,
+    "std": 0.004
+   },
+   {
+    "feature": "has_asthma",
+    "mean": 0.0426,
+    "std": 0.0019
+   },
+   {
+    "feature": "pm25",
+    "mean": 0.0395,
+    "std": 0.0041
+   },
+   {
+    "feature": "cough_frequency",
+    "mean": 0.0382,
+    "std": 0.0054
+   },
+   {
+    "feature": "shortness_of_breath",
+    "mean": 0.028,
+    "std": 0.0034
+   },
+   {
+    "feature": "pm10",
+    "mean": 0.0274,
+    "std": 0.0019
+   },
+   {
+    "feature": "wheezing",
+    "mean": 0.0204,
+    "std": 0.0017
+   },
+   {
+    "feature": "prior_respiratory_issues",
+    "mean": 0.0125,
+    "std": 0.0028
+   },
+   {
+    "feature": "occupation_exposure",
+    "mean": 0.0122,
+    "std": 0.0028
+   },
+   {
+    "feature": "has_allergies",
+    "mean": 0.0105,
+    "std": 0.0022
+   },
+   {
+    "feature": "has_copd",
+    "mean": 0.0095,
+    "std": 0.0008
+   },
+   {
+    "feature": "recent_symptoms",
+    "mean": 0.0092,
+    "std": 0.0018
+   },
+   {
+    "feature": "outdoor_hours_per_day",
+    "mean": 0.0088,
+    "std": 0.0022
+   }
+  ],
+  "engineered_features": {
+   "pm25_exposure": "Time-weighted dose proxy: PM2.5 \u00d7 share of the day spent outdoors.",
+   "respiratory_history_count": "Number of pre-existing respiratory conditions (0\u20134).",
+   "symptom_score": "Combined current-symptom burden (0\u20137).",
+   "pm_fine_ratio": "PM2.5/PM10: high values suggest combustion sources, low values dust.",
+   "stagnation_index": "1/(wind+0.5): low wind lets pollutants accumulate.",
+   "smoker_x_pm25": "Interaction: PM2.5 level for current smokers, 0 otherwise.",
+   "aqi_band": "CPCB AQI category as an ordinal number (0 = Good \u2026 5 = Severe)."
+  },
+  "limitations": [
+   "Trained on SYNTHETIC data generated from assumed relationships (see DATA_CARD.md); it reflects those assumptions, not clinical evidence.",
+   "Estimates risk categories; it does not detect or diagnose any disease.",
+   "Live pollutant inputs come from an atmospheric model, not a personal exposure monitor."
+  ]
+ }
+}
